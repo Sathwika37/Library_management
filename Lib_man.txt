@@ -1,0 +1,79 @@
+library = {}   
+def add_book():
+    code = input("Book Code: ")
+    if code in library:
+        print("Book already exists!")
+    else:
+        title = input("Title: ")
+        author = input("Author: ")
+        year = input("Year: ")
+        genre = input("Genre: ")
+
+        library[code] = {
+            "Title": title,
+            "Author": author,
+            "Year": year,
+            "Genre": genre
+        }
+        print("Book added!")
+
+def remove_book():
+    code = input("Code to remove: ")
+    if code in library:
+        library.pop(code)
+        print("Book removed!")
+    else:
+        print("Not found.")
+
+def search_book():
+    key = input("Search by (Title/Author/Year/Genre): ")
+    value = input("Enter value: ")
+
+    for code, info in library.items():
+        if info.get(key) == value:
+            print("Found:", code, info)
+            return
+    print("No match.")
+
+def update_book():
+    code = input("Code to update: ")
+    if code not in library:
+        print("Not found.")
+        return
+
+    field = input("Field (Title/Author/Year/Genre): ")
+    new_val = input("New value: ")
+    library[code][field] = new_val
+    print("Updated!")
+
+def report():
+    print("\n--- ALL BOOKS ---")
+    for code, info in library.items():
+        print(code, info)
+
+def stats():
+    print("\n--- STATISTICS ---")
+    print("Total Books:", len(library))
+
+    genres = {}
+    for code, info in library.items():
+        g = info["Genre"]
+        genres[g] = genres.get(g, 0) + 1
+    print("Books by Genre:", genres)
+    
+
+    while True:
+    print("\n1.Add  2.Remove  3.Search  4.Update  5.Report  6.Stats  7.Exit")
+    ch = input("Choice: ")
+
+    if ch == "1": add_book()
+    elif ch == "2": remove_book()
+    elif ch == "3": search_book()
+    elif ch == "4": update_book()
+    elif ch == "5": report()
+    elif ch == "6": stats()
+    elif ch == "7":
+        print("Bye!")
+        break
+    else:
+        print("Invalid!")
